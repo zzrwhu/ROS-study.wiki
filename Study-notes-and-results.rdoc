@@ -6,6 +6,7 @@ Mr. Roi Yehoshua  Email: roiyeho@gmail.com
 Lecture 1
   Q: continous linear command
 Lecture 2
+
 2.1 catkin
     It is the ROS build system.
     catkin workspace: only can work in one at any one time
