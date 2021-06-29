@@ -1,0 +1,32 @@
+Welcome to the ROS-study wiki!
+It is the study notebook for 
+89-685: Introduction to Robotics Fall 2016
+Mr. Roi Yehoshua  Email: roiyeho@gmail.com
+
+Lecture 1
+  Q: continous linear command
+Lecture 2
+2.1 catkin
+    It is the ROS build system.
+    catkin workspace: only can work in one at any one time
+    ROS Development Setup:
+    (1) Create a new catkin workspace    http://wiki.ros.org/catkin/Tutorials/create_a_workspace
+    (2) Create a new ROS package
+    (3) Download and configure Eclipse
+    (4) Create Eclipse project file for your package
+    (5) Import package into Eclipse
+    (6) Write the code
+    (7) Update the make file
+    (8) Build the package
+    
+    Next is the process of setting up ROS development.
+    in (1) Catkin is included by default when ROS is installed. If it is not installed, it can also be downloaded from source. 
+           https://wiki.ros.org/catkin#Installing_catkin
+           create a workspace as shown in   http://wiki.ros.org/catkin/Tutorials/create_a_workspace
+           If it shows as following, the workspace has been created successfully.
+           $ echo $ROS_PACKAGE_PATH
+              /home/youruser/catkin_ws/src:/opt/ros/kinetic/share
+
+ 
+   
+
