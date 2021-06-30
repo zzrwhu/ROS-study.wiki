@@ -21,11 +21,14 @@ Lecture 2
     (8) Build the package
     
 Next is the process of setting up ROS development.
-in (1) Catkin is included by default when ROS is installed. If it is not installed, it can also be downloaded from source. https://wiki.ros.org/catkin#Installing_catkin
+in 
+
+(1) Catkin is included by default when ROS is installed. If it is not installed, it can also be downloaded from source. https://wiki.ros.org/catkin#Installing_catkin
 create a workspace as shown in   http://wiki.ros.org/catkin/Tutorials/create_a_workspace
 If it shows as following, the workspace has been created successfully.
            $ echo $ROS_PACKAGE_PATH
               /home/youruser/catkin_ws/src:/opt/ros/kinetic/share
+
 (2)Create a package 
 ROS software is organized into packages, each of which contains some combination of code, data, and documentation
 A ROS package is simply a directory inside a catkin workspace that has a package.xml file in it
@@ -45,6 +48,7 @@ Create a new package
 std_msgs rospy and roscpp are the dependances  
    $ catkin_create_pkg beginner_tutorials std_msgs rospy roscpp
 catkin_create_pkg also has more advanced functionalities which are described in catkin/commands/catkin_create_pkg.
+
 (3)Download Eclipse with ROS
 Get JDK
    $ sudo apt install openjdk-8-jdk
@@ -66,6 +70,7 @@ Under /usr/share/applications make an entry
     Categories=Development;IDE
     Name[en]=eclipse.desktop
 The bash –i - c command will cause your IDE's launcher icon to load your ROS-sourced shell environment before launching eclipse
+
 (4)Make eclipse project files
 Go to workspace directory and run catkin_make with options to generate eclipse project files:
     $ cd ~/catkin_ws
@@ -76,6 +81,7 @@ The project files are generated in ~/catkin_ws/build
     -- Build files have been written to: /home/zzr/catkin_ws/build
 
 Then run eclipse 
+
 (5)Import projects into Eclipse
 Start Eclipse under /mnt/e/eclipse
    $ cd eclipse
@@ -83,9 +89,11 @@ Start Eclipse under /mnt/e/eclipse
 Choose catkin_ws folder as the workspace folder, it can be directly edited.
 Select root dictionary 
     /home/zzr/catkin_ws/build
+
 (6)Write the code
 Under build/[Source dictionary]/first_pkg/src, create a new source file 
 Eclipse standard shortcuts to get code completion (i.e., Ctrl+Space)
+
 (7)Update the make file 
 Modify the generated CMakeLists.txt in the package and make changes.
      ## Declare a cpp executable
@@ -93,7 +101,9 @@ Modify the generated CMakeLists.txt in the package and make changes.
 
      ## Specify libraries to link a library or executable target against
      target_link_libraries(hello ${catkin_LIBRARIES})
+
 (8)Build your node
+
 a. In Eclipse
 Compile the project in Eclipse press Ctrl-B
 Create a new launch configuration, by clicking on Run --> Run configurations... --> C/C++ Application (double click or click on New). 
@@ -102,6 +112,7 @@ Select the correct binary on the main tab (use the Browse… button) ~/catkin_ws
 Make sure roscore is running in a terminal
 Click Run
 Use Ctrl+C to exit in the terminal.
+
 b. In the terminal
 Build the package in the terminal, because there is a new source file added. 
      cd ~/catkin_ws    
