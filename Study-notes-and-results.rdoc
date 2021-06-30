@@ -20,14 +20,69 @@ Lecture 2
     (7) Update the make file
     (8) Build the package
     
-    Next is the process of setting up ROS development.
-    in (1) Catkin is included by default when ROS is installed. If it is not installed, it can also be downloaded from source. 
-           https://wiki.ros.org/catkin#Installing_catkin
-           create a workspace as shown in   http://wiki.ros.org/catkin/Tutorials/create_a_workspace
-           If it shows as following, the workspace has been created successfully.
+Next is the process of setting up ROS development.
+in (1) Catkin is included by default when ROS is installed. If it is not installed, it can also be downloaded from source. https://wiki.ros.org/catkin#Installing_catkin
+create a workspace as shown in   http://wiki.ros.org/catkin/Tutorials/create_a_workspace
+If it shows as following, the workspace has been created successfully.
            $ echo $ROS_PACKAGE_PATH
               /home/youruser/catkin_ws/src:/opt/ros/kinetic/share
+(2)Create a package 
+ROS software is organized into packages, each of which contains some combination of code, data, and documentation
+A ROS package is simply a directory inside a catkin workspace that has a package.xml file in it
+Packages are the most atomic unit of build and the unit of release 
+A package contains the source files for one node or more and configuration files
+Create a package as shown in    http://wiki.ros.org/catkin/Tutorials/CreatingPackage
+For a package to be considered a catkin package it must meet a few requirements:
+a. The package must contain a catkin compliant package.xml file.
+That package.xml file provides meta information about the package.
+b. The package must contain a CMakeLists.txt which uses catkin.
+If it is a catkin metapackage it must have the relevant boilerplate CMakeLists.txt file.
+c. Each package must have its own folder
+This means no nested packages nor multiple packages sharing the same directory.
+Create a new package    
+   # You should have created this in the Creating a Workspace Tutorial
+   $ cd ~/catkin_ws/src
+std_msgs rospy and roscpp are the dependances  
+   $ catkin_create_pkg beginner_tutorials std_msgs rospy roscpp
+catkin_create_pkg also has more advanced functionalities which are described in catkin/commands/catkin_create_pkg.
+(3)Download Eclipse with ROS
+Get JDK
+   $ sudo apt install openjdk-8-jdk
+Download the Linux x86_64 version of Eclipse from the website    https://www.eclipse.org/downloads/packages/
+Download from Windows
+Enter the Windows E: files with
+   $ cd /mnt/e 
+Then unzip eclipse-cpp-2021-06-R-linux-gtk-x86_64.tar.gz
+Under /usr/share/applications make an entry 
+   $sudo vim eclipse.desktop
+    [Desktop Entry]
+    Name=Eclipse 
+    Type=Application
+    Exec=bash -i -c "/opt/eclipse/eclipse"
+    Terminal=false
+    Icon=/opt/eclipse/icon.xpm
+    Comment=Integrated Development Environment
+    NoDisplay=false
+    Categories=Development;IDE
+    Name[en]=eclipse.desktop
+The bash –i - c command will cause your IDE's launcher icon to load your ROS-sourced shell environment before launching eclipse
+(4)Make eclipse project files
+Go to workspace directory and run catkin_make with options to generate eclipse project files:
+    $ cd ~/catkin_ws
+    $ catkin_make --force-cmake -G"Eclipse CDT4 - Unix Makefiles"
+The project files are generated in ~/catkin_ws/build
+    -- Configuring done
+    -- Generating done
+    -- Build files have been written to: /home/zzr/catkin_ws/build
 
- 
-   
-
+Then run eclipse 
+(5)Import projects into Eclipse
+Start Eclipse under /mnt/e/eclipse
+   $ cd eclipse
+   $ ./ eclipse
+Choose catkin_ws folder as the workspace folder, it can be directly edited.
+Select root dictionary 
+    /home/zzr/catkin_ws/build
+(6)Write the code
+Under build/[Source dictionary]/first_pkg/src, create a new source file 
+Eclipse standard shortcuts to get code completion (i.e., Ctrl+Space)
