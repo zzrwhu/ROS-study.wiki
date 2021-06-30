@@ -12,9 +12,9 @@ Lecture 2
     catkin workspace: only can work in one at any one time
     ROS Development Setup:
     (1) Create a new catkin workspace    http://wiki.ros.org/catkin/Tutorials/create_a_workspace
-    (2) Create a new ROS package
+    (2) Create a new ROS package   (necessary for new packages)
     (3) Download and configure Eclipse
-    (4) Create Eclipse project file for your package
+    (4) Create Eclipse project file for your package  
     (5) Import package into Eclipse
     (6) Write the code
     (7) Update the make file
@@ -71,7 +71,7 @@ Under /usr/share/applications make an entry
     Name[en]=eclipse.desktop
 The bash –i - c command will cause your IDE's launcher icon to load your ROS-sourced shell environment before launching eclipse
 
-(4)Make eclipse project files
+(4)Make eclipse project files (necessary for new packages)
 Go to workspace directory and run catkin_make with options to generate eclipse project files:
     $ cd ~/catkin_ws
     $ catkin_make --force-cmake -G"Eclipse CDT4 - Unix Makefiles"
