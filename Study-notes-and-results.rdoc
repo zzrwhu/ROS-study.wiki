@@ -91,7 +91,7 @@ Choose catkin_ws folder as the workspace folder, it can be directly edited.
 Choose File --> Import --> General --> Existing Projects into Workspace
 Select root dictionary 
     /home/zzr/catkin_ws/build
-
+When there is a new package, referesh 
 (6)Write the code
 Under build/[Source dictionary]/first_pkg/src, create a new source file 
 Eclipse standard shortcuts to get code completion (i.e., Ctrl+Space)
