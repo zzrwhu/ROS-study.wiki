@@ -86,3 +86,28 @@ Select root dictionary
 (6)Write the code
 Under build/[Source dictionary]/first_pkg/src, create a new source file 
 Eclipse standard shortcuts to get code completion (i.e., Ctrl+Space)
+(7)Update the make file 
+Modify the generated CMakeLists.txt in the package and make changes.
+     ## Declare a cpp executable
+     add_executable(hello src/hello.cpp)
+
+     ## Specify libraries to link a library or executable target against
+     target_link_libraries(hello ${catkin_LIBRARIES})
+(8)Build your node
+a. In Eclipse
+Compile the project in Eclipse press Ctrl-B
+Create a new launch configuration, by clicking on Run --> Run configurations... --> C/C++ Application (double click or click on New). 
+Select the correct binary on the main tab (use the Browse… button) ~/catkin_ws/devel/lib/first_pkg/hello
+-- Check if the CMakeLists.txt is correctly modified when there is no first_pkg/hello in lib.
+Make sure roscore is running in a terminal
+Click Run
+Use Ctrl+C to exit in the terminal.
+b. In the terminal
+Build the package in the terminal, because there is a new source file added. 
+     cd ~/catkin_ws    
+     catkin_make
+Sourced your workspace's setup.sh file after calling catkin_make:
+     $ source ./devel/setup.bash
+Can add this line to your .bashrc startup file
+
+
