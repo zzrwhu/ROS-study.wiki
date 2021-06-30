@@ -115,5 +115,5 @@ Under ~/catkin_ws
 Start another terminal and roscore
 Run the node under ~/catkin_ws
      $ rosrun first_pkg hello
-
+package name & node name
 
