@@ -109,5 +109,11 @@ Build the package in the terminal, because there is a new source file added.
 Sourced your workspace's setup.sh file after calling catkin_make:
      $ source ./devel/setup.bash
 Can add this line to your .bashrc startup file
+Under ~/catkin_ws
+     $ echo "source ./devel/setup.bash" >> ~/.bashrc
+     $ source ~/.bashrc
+Start another terminal and roscore
+Run the node under ~/catkin_ws
+     $ rosrun first_pkg hello
 
 
