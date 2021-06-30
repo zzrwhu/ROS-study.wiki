@@ -87,6 +87,8 @@ Start Eclipse under /mnt/e/eclipse
    $ cd eclipse
    $ ./eclipse   ## no space here
 Choose catkin_ws folder as the workspace folder, it can be directly edited.
+    /home/zzr/catkin_ws
+Choose File --> Import --> General --> Existing Projects into Workspace
 Select root dictionary 
     /home/zzr/catkin_ws/build
 
